@@ -1,0 +1,12 @@
+feature_1:
+  description: "Feature 1"
+  sql: "SELECT * FROM feature_1"
+  sink: "dapp"
+
+feature_2:
+  description: "Feature 2"
+  sql: "SELECT * FROM feature_1"
+
+feature_3:
+  description: "Feature 3"
+  sql: "SELECT * FROM feature_2 cross join feature_1"

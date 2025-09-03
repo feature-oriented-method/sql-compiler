@@ -1,0 +1,17 @@
+feature_1:
+  sql: SELECT * FROM feature_1
+  sink: dapp
+feature_2:
+  sql: SELECT * FROM feature_1
+  dependency:
+  - feature_1
+  tpl: SELECT * FROM ( {{ feature_1 }} )
+  sql_resolve: SELECT * FROM ( SELECT * FROM feature_1 )
+feature_3:
+  sql: SELECT * FROM feature_2 cross join feature_1
+  dependency:
+  - feature_2
+  - feature_1
+  tpl: SELECT * FROM ( {{ feature_2 }} ) CROSS JOIN ( {{ feature_1 }} )
+  sql_resolve: SELECT * FROM ( SELECT * FROM ( SELECT * FROM feature_1 ) ) CROSS JOIN
+    ( SELECT * FROM feature_1 )

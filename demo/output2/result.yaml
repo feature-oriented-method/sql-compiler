@@ -1,0 +1,16 @@
+datasets:
+  dataset_1:
+    features:
+    - feature_1
+    - feature_2
+    - feature_3
+    cron: 0 0 * * *
+    sql: SELECT * FROM (SELECT * FROM feature_1) as feature_1 join (SELECT * FROM
+      ( SELECT * FROM feature_1 )) as feature_2 join (SELECT * FROM ( SELECT * FROM
+      ( SELECT * FROM feature_1 ) ) CROSS JOIN ( SELECT * FROM feature_1 )) as feature_3
+  dataset_2:
+    features:
+    - feature_3
+    cron: 0 0 * * *
+    sql: SELECT * FROM (SELECT * FROM ( SELECT * FROM ( SELECT * FROM feature_1 )
+      ) CROSS JOIN ( SELECT * FROM feature_1 )) as feature_3
